@@ -890,7 +890,7 @@
     <!-- NLM 2.3 article: article-id[@pub-id-type='doi'] -->
 
     <xsl:template
-        match="article_id[@id_type = 'doi'] | article-id[@pub-id-type = 'doi'] | ArticleDOI | doi | rsc:doi | ArticleId[@IdType = 'doi'] | ce:doi | @doi | DOI | ChapterDOI | wiley:publicationMeta[@level = 'unit']/wiley:doi">
+        match="article_id[@id_type = 'doi'][1] | article-id[@pub-id-type = 'doi'][1] | ArticleDOI | doi | rsc:doi | ArticleId[@IdType = 'doi'][1] | ce:doi | @doi | DOI | ChapterDOI | wiley:publicationMeta[@level = 'unit']/wiley:doi">
         <xsl:if test=". != ''">
             <xsl:variable name="DOIValue" select="string(.)"/>
             <idno type="DOI">
