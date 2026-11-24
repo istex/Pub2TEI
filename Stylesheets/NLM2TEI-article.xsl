@@ -1913,7 +1913,7 @@
             </xsl:choose>
             <!-- edp -->
             <xsl:choose>  
-                <xsl:when test="not(contains(/article/front/journal-meta/publisher/publisher-name,'Emerald'))">
+                <xsl:when test="not(contains(/article/front/journal-meta/publisher/publisher-name[1],'Emerald'))">
                     <xsl:if test="journal-meta/issn[@pub-type='isbn'] !='' or journal-meta/isbn !=''">
                         <series>
                             <xsl:apply-templates select="journal-meta/journal-title  |journal-meta/journal-title-group/journal-title|journal-meta/journal-title-group/journal-subtitle | jtl | suppmast/jtl | suppmast/suppttl"/>

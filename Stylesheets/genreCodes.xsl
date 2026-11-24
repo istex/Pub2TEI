@@ -41,7 +41,7 @@
             <xsl:when test="//isbn='978-3-318-05934-2' and //article-title='History of the Basel Institute for Immunology'">book</xsl:when>
             <xsl:when test="//isbn='978-3-318-05934-2' and not(//article-title='History of the Basel Institute for Immunology')">other</xsl:when>
             <!-- RSC ebooks -->
-            <xsl:when test="contains(/article/front/journal-meta/publisher/publisher-name,'The Royal Society of Chemistry')">
+            <xsl:when test="contains(/article/front/journal-meta/publisher/publisher-name[1],'The Royal Society of Chemistry')">
                 <xsl:choose>
                     <xsl:when test="contains($deduceGenreFromTitle,'Chapter') or contains($deduceGenreFromTitle,'CHAPTER')">chapter</xsl:when>
                     <xsl:when test="contains($deduceGenreFromTitle,'Appendix')">other</xsl:when>

@@ -11,8 +11,8 @@
     <!-- ajout déclaration schema ODD-ISTEX -->
     
     <xsl:output encoding="UTF-8" method="xml" indent="yes"/>
-    <xsl:param name="xslversion">3.8.4</xsl:param>
-    <xsl:param name="releasedate">2026-09-25</xsl:param>
+    <xsl:param name="xslversion">3.8.5</xsl:param>
+    <xsl:param name="releasedate">2026-11-24</xsl:param>
     <xsl:param name="datecreation"/>
     <xsl:param name="idistex"/>
     <xsl:param name="arkistex"/>

@@ -385,7 +385,7 @@
                     <xsl:apply-templates select="//aff"/>
                 </xsl:when>
                 <!-- cas Karger -->
-                <xsl:when test="contains(/article/front/journal-meta/publisher/publisher-name,'S. Karger AG')">
+                <xsl:when test="contains(/article/front/journal-meta/publisher/publisher-name[1],'S. Karger AG')">
                     <xsl:call-template name="supAffil"/>
                 </xsl:when>
                 <xsl:when test="$countRef &gt;1">
