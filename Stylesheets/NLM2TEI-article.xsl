@@ -4146,6 +4146,12 @@
                     <xsl:apply-templates/>
                 </title>
             </xsl:when>
+            <!-- Brepols Publishers titre à ne pas reprendre dans les refs <ref-list>
+        <title>
+          <bold>Secondary Material</bold>
+        </title> -->
+            <xsl:when test="/article/front/journal-meta/publisher[1]/publisher-name[1]='Brepols Publishers' and ancestor::ref-list">
+            </xsl:when>
             <xsl:when test="ancestor::ref-list or /book/book-meta[1]/publisher[1]/publisher-name[1]='Routledge'">
                 <head>
                     <xsl:apply-templates/>
