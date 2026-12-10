@@ -1,7 +1,10 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0" xmlns:ce="http://www.elsevier.com/xml/common/dtd" xmlns="http://www.tei-c.org/ns/1.0"
-	xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:marc="http://www.loc.gov/MARC21/slim"  xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" exclude-result-prefixes="#all">
+	xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:marc="http://www.loc.gov/MARC21/slim"  xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tei="http://www.tei-c.org/ns/1.0" exclude-result-prefixes="#all">
 	<xsl:output encoding="UTF-8" method="xml"/>
 	<xsl:strip-space elements="*"/>
+	<!-- lien vers donnée externe TCP format TEI -->
+	<xsl:param name="tcpFulltextEnrichmentPath"/>
+	<xsl:variable name ="TCP" select="document($tcpFulltextEnrichmentPath)"/>
 
 	<!-- Réadaptation Stéphanie Gregorio - INIST/CNRS - FRANCE
 		- xsl inpirée de la feuille MARC21slim2MODS3-5 disponible sur le site de MODS (https://www.loc.gov/standards/mods/v3/mods-mapping-3-5.html)
@@ -361,31 +364,29 @@
 			</xsl:variable>
 <!-- debut des templates -->
 	<xsl:template match="//marc:collection">
-		<TEI xmlns:ns1="https://xml-schema.delivery.istex.fr/formats/ns1.xsd">
-			<xsl:attribute name="xsi:noNamespaceSchemaLocation">
-				<xsl:text>https://xml-schema.delivery.istex.fr/formats/tei-istex.xsd</xsl:text>
-			</xsl:attribute>
+		<TEI>
 			<teiHeader>
-				<fileDesc>
-					<xsl:for-each select="//marc:record">
-						<xsl:call-template name="marcRecord"/>
-					</xsl:for-each>
-				</fileDesc>
+				<xsl:for-each select="//marc:record">
+					<xsl:call-template name="marcRecord"/>
+				</xsl:for-each>
 			</teiHeader>
-			<text>
-				<body>
-					<xsl:choose>
-						<xsl:when test="string-length($rawfulltextpath) &gt; 0">
+			<xsl:choose>
+				<!-- extraction du corps du texte dans les données TCP -->
+				<xsl:when test="$TCP//tei:TEI/tei:text">
+					<text>
+						<xsl:copy-of select="$TCP//tei:TEI/tei:text/*"/>
+					</text>
+				</xsl:when>
+				<xsl:otherwise>
+					<text>
+						<body>
 							<div>
-								<p><xsl:value-of select="unparsed-text($rawfulltextpath, 'UTF-8')"/></p>
+								<p/>
 							</div>
-						</xsl:when>
-						<xsl:otherwise>
-							<div><p></p></div>
-						</xsl:otherwise>
-					</xsl:choose>
-				</body>
-			</text>
+						</body>
+					</text>
+				</xsl:otherwise>
+			</xsl:choose>
 		</TEI>
 	</xsl:template>
 	<xsl:template name="marcRecord">
@@ -867,22 +868,22 @@
 			</publicationStmt>
 			<!-- notesStmt -->
 			<notesStmt>
-				<note type="content-type" source="other" scheme="https://content-type.data.istex.fr/ark:/67375/XTP-7474895G-0">other</note>
-				<note type="publication-type" scheme="https://publication-type.data.istex.fr/ark:/67375/JMC-NTSGR1R0-Z">database</note>
+				<note type="content-type" source="other" select="https://content-type.data.istex.fr/ark:/67375/XTP-7474895G-0">other</note>
+				<note type="publication-type" select="https://publication-type.data.istex.fr/ark:/67375/JMC-NTSGR1R0-Z">database</note>
 				<xsl:if test="substring($controlField008,26,1)='d'">
-					<note type="globe" source="globe" scheme="#marcgt">globe</note>
+					<note type="globe" source="globe" ana="#marcgt">globe</note>
 				</xsl:if>
 				<xsl:if test="marc:controlfield[@tag='007'][substring(text(),1,1)='a'][substring(text(),2,1)='r']">
-					<note type="remote-sensing-image" source="remote-sensing image" scheme="#marcgt">remote-sensing image</note>
+					<note type="remote-sensing-image" source="remote-sensing image" ana="#marcgt">remote-sensing image</note>
 				</xsl:if>
 				<xsl:if test="$typeOf008='MP'">
 					<xsl:variable name="controlField008-25" select="substring($controlField008,26,1)"/>
 					<xsl:choose>
 						<xsl:when test="$controlField008-25='a' or $controlField008-25='b' or $controlField008-25='c' or marc:controlfield[@tag=007][substring(text(),1,1)='a'][substring(text(),2,1)='j']">
-							<note type="map" source="map" scheme="#marcgt">map</note>
+							<note type="map" source="map" ana="#marcgt">map</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-25='e' or marc:controlfield[@tag=007][substring(text(),1,1)='a'][substring(text(),2,1)='d']">
-							<note type="atlas" source="atlas" scheme="#marcgt">atlas</note>
+							<note type="atlas" source="atlas" ana="#marcgt">atlas</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -890,22 +891,22 @@
 					<xsl:variable name="controlField008-21" select="substring($controlField008,22,1)"/>
 					<xsl:choose>
 						<xsl:when test="$controlField008-21='d'">
-							<note type="database" source="database" scheme="#marcgt">database</note>
+							<note type="database" source="database" ana="#marcgt">database</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-21='l'">
-							<note type="loose-leaf" source="loose-leaf" scheme="#marcgt">loose-leaf</note>
+							<note type="loose-leaf" source="loose-leaf" ana="#marcgt">loose-leaf</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-21='m'">
-							<note type="series" source="series" scheme="#marcgt">series</note>
+							<note type="series" source="series" ana="#marcgt">series</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-21='n'">
-							<note type="newspaper" source="newspaper" scheme="#marcgt">newspaper</note>
+							<note type="newspaper" source="newspaper" ana="#marcgt">newspaper</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-21='p'">
-							<note type="periodical" source="periodical" scheme="#marcgt">periodical</note>
+							<note type="periodical" source="periodical" ana="#marcgt">periodical</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-21='w'">
-							<note type="web-site" source="web site" scheme="#marcgt">web site</note>
+							<note type="web-site" source="web site" ana="#marcgt">web site</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -913,73 +914,73 @@
 					<xsl:variable name="controlField008-24" select="substring($controlField008,25,4)"/>
 					<xsl:choose>
 						<xsl:when test="contains($controlField008-24,'a')">
-							<note type="abstract" source="abstract or summary" scheme="#marcgt">abstract or summary</note>
+							<note type="abstract" source="abstract or summary" ana="#marcgt">abstract or summary</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'b')">
-							<note type="bibliography" source="bibliography" scheme="#marcgt">bibliography</note>
+							<note type="bibliography" source="bibliography" ana="#marcgt">bibliography</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'c')">
-							<note type="catalog" source="catalog" scheme="#marcgt">catalog</note>
+							<note type="catalog" source="catalog" ana="#marcgt">catalog</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'d')">
-							<note type="dictionary" source="dictionary" scheme="#marcgt">dictionary</note>
+							<note type="dictionary" source="dictionary" ana="#marcgt">dictionary</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'e')">
-							<note type="encyclopedia" source="encyclopedia" scheme="#marcgt">encyclopedia</note>
+							<note type="encyclopedia" source="encyclopedia" ana="#marcgt">encyclopedia</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'f')">
-							<note type="handbook" source="handbook" scheme="#marcgt">handbook</note>
+							<note type="handbook" source="handbook" ana="#marcgt">handbook</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'g')">
-							<note type="legal-article" source="legal article" scheme="#marcgt">legal article</note>
+							<note type="legal-article" source="legal article" ana="#marcgt">legal article</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'i')">
-							<note type="index" source="index" scheme="#marcgt">index</note>
+							<note type="index" source="index" ana="#marcgt">index</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'k')">
-							<note type="discography" source="discography" scheme="#marcgt">discography</note>
+							<note type="discography" source="discography" ana="#marcgt">discography</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'l')">
-							<note type="legislation" source="legislation" scheme="#marcgt">legislation</note>
+							<note type="legislation" source="legislation" ana="#marcgt">legislation</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'m')">
-							<note type="theses" source="theses" scheme="#marcgt">theses</note>
+							<note type="theses" source="theses" ana="#marcgt">theses</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'n')">
-							<note type="survey-of-literature" source="survey of literature" scheme="#marcgt">survey of literature</note>
+							<note type="survey-of-literature" source="survey of literature" ana="#marcgt">survey of literature</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'o')">
-							<note type="review" source="review" scheme="#marcgt">review</note>
+							<note type="review" source="review" ana="#marcgt">review</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'p')">
-							<note type="programmed-text" source="programmed text" scheme="#marcgt">programmed text</note>
+							<note type="programmed-text" source="programmed text" ana="#marcgt">programmed text</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'q')">
-							<note type="filmography" source="filmography" scheme="#marcgt">filmography</note>
+							<note type="filmography" source="filmography" ana="#marcgt">filmography</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'r')">
-							<note type="directory" source="directory" scheme="#marcgt">directory</note>
+							<note type="directory" source="directory" ana="#marcgt">directory</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'s')">
-							<note type="statistics" source="statistics" scheme="#marcgt">statistics</note>
+							<note type="statistics" source="statistics" ana="#marcgt">statistics</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'t')">
-							<note type="technical-report" source="technical report" scheme="#marcgt">technical report</note>
+							<note type="technical-report" source="technical report" ana="#marcgt">technical report</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'v')">
-							<note type="legal-case" source="legal case and case notes" scheme="#marcgt">legal case and case notes</note>
+							<note type="legal-case" source="legal case and case notes" ana="#marcgt">legal case and case notes</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'w')">
-							<note type="law-report" source="law report or digest" scheme="#marcgt">law report or digest</note>
+							<note type="law-report" source="law report or digest" ana="#marcgt">law report or digest</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-24,'z')">
-							<note type="treaty" source="treaty" scheme="#marcgt">treaty</note>
+							<note type="treaty" source="treaty" ana="#marcgt">treaty</note>
 						</xsl:when>
 					</xsl:choose>
 					<xsl:variable name="controlField008-29" select="substring($controlField008,30,1)"/>
 					<xsl:choose>
 						<xsl:when test="$controlField008-29='1'">
-							<note type="conference-publication" source="conference publication" scheme="#marcgt">conference publication</note>
+							<note type="conference-publication" source="conference publication" ana="#marcgt">conference publication</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -987,168 +988,168 @@
 					<xsl:variable name="controlField008-26" select="substring($controlField008,27,1)"/>
 					<xsl:choose>
 						<xsl:when test="$controlField008-26='a'">
-							<note type="numeric-data" source="numeric data" scheme="#marcgt">numeric data</note>
+							<note type="numeric-data" source="numeric data" ana="#marcgt">numeric data</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-26='e'">
-							<note type="database" source="database" scheme="#marcgt">database</note>
+							<note type="database" source="database" ana="#marcgt">database</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-26='f'">
-							<note type="font" source="font" scheme="#marcgt">font</note>
+							<note type="font" source="font" ana="#marcgt">font</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-26='g'">
-							<note type="game" source="game" scheme="#marcgt">game</note>
+							<note type="game" source="game" ana="#marcgt">game</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
 				<xsl:if test="$typeOf008='BK'">
 					<xsl:if test="substring($controlField008,25,1)='j'">
-						<note type="patent" source="patent" scheme="#marcgt">patent</note>
+						<note type="patent" source="patent" ana="#marcgt">patent</note>
 					</xsl:if>
 					<xsl:if test="substring($controlField008,25,1)='2'">
-						<note type="offprint" source="offprint" scheme="#marcgt">offprint</note>
+						<note type="offprint" source="offprint" ana="#marcgt">offprint</note>
 					</xsl:if>
 					<xsl:if test="substring($controlField008,31,1)='1'">
-						<note type="festschrift" source="festschrift" scheme="#marcgt">festschrift</note>
+						<note type="festschrift" source="festschrift" ana="#marcgt">festschrift</note>
 					</xsl:if>
 					<xsl:variable name="controlField008-34" select="substring($controlField008,35,1)"/>
 					<xsl:if test="$controlField008-34='a' or $controlField008-34='b' or $controlField008-34='c' or $controlField008-34='d'">
-						<note type="biography" source="biography" scheme="#marcgt">biography</note>
+						<note type="biography" source="biography" ana="#marcgt">biography</note>
 					</xsl:if>
 					<xsl:variable name="controlField008-33" select="substring($controlField008,34,1)"/>
 					<xsl:choose>
 						<xsl:when test="$controlField008-33='e'">
-							<note type="essay" source="essay" scheme="#marcgt">essay</note>
+							<note type="essay" source="essay" ana="#marcgt">essay</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='d'">
-							<note type="drama" source="drama" scheme="#marcgt">drama</note>
+							<note type="drama" source="drama" ana="#marcgt">drama</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='c'">
-							<note type="comic-strip" source="comic strip" scheme="#marcgt">comic strip</note>
+							<note type="comic-strip" source="comic strip" ana="#marcgt">comic strip</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='l'">
-							<note type="fiction" source="fiction" scheme="#marcgt">fiction</note>
+							<note type="fiction" source="fiction" ana="#marcgt">fiction</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='h'">
-							<note type="humor" source="humor, satire" scheme="#marcgt">humor, satire</note>
+							<note type="humor" source="humor, satire" ana="#marcgt">humor, satire</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='i'">
-							<note type="letter" source="letter" scheme="#marcgt">letter</note>
+							<note type="letter" source="letter" ana="#marcgt">letter</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='f'">
-							<note type="novel" source="novel" scheme="#marcgt">novel</note>
+							<note type="novel" source="novel" ana="#marcgt">novel</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='j'">
-							<note type="short-story" source="short story" scheme="#marcgt">short story</note>
+							<note type="short-story" source="short story" ana="#marcgt">short story</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='s'">
-							<note type="speech" source="speech" scheme="#marcgt">speech</note>
+							<note type="speech" source="speech" ana="#marcgt">speech</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
 				<xsl:if test="$typeOf008='MU'">
 					<xsl:variable name="controlField008-30-31" select="substring($controlField008,31,2)"/>
 					<xsl:if test="contains($controlField008-30-31,'b')">
-						<note type="biography" source="biography" scheme="#marcgt">biography</note>
+						<note type="biography" source="biography" ana="#marcgt">biography</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'c')">
-						<note type="conference-publication" source="conference publication" scheme="#marcgt">conference publication</note>
+						<note type="conference-publication" source="conference publication" ana="#marcgt">conference publication</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'d')">
-						<note type="drama" source="drama" scheme="#marcgt">drama</note>
+						<note type="drama" source="drama" ana="#marcgt">drama</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'e')">
-						<note type="essay" source="essay" scheme="#marcgt">essay</note>
+						<note type="essay" source="essay" ana="#marcgt">essay</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'f')">
-						<note type="fiction" source="fiction" scheme="#marcgt">fiction</note>
+						<note type="fiction" source="fiction" ana="#marcgt">fiction</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'o')">
-						<note type="folktale" source="folktale" scheme="#marcgt">folktale</note>
+						<note type="folktale" source="folktale" ana="#marcgt">folktale</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'h')">
-						<note type="history" source="history" scheme="#marcgt">history</note>
+						<note type="history" source="history" ana="#marcgt">history</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'k')">
-						<note type="humor" source="humor, satire" scheme="#marcgt">humor, satire</note>
+						<note type="humor" source="humor, satire" ana="#marcgt">humor, satire</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'m')">
-						<note type="memoir" source="memoir" scheme="#marcgt">memoir</note>
+						<note type="memoir" source="memoir" ana="#marcgt">memoir</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'p')">
-						<note type="poetry" source="poetry" scheme="#marcgt">poetry</note>
+						<note type="poetry" source="poetry" ana="#marcgt">poetry</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'r')">
-						<note type="rehearsal" source="rehearsal" scheme="#marcgt">rehearsal</note>
+						<note type="rehearsal" source="rehearsal" ana="#marcgt">rehearsal</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'g')">
-						<note type="reporting" source="reporting" scheme="#marcgt">reporting</note>
+						<note type="reporting" source="reporting" ana="#marcgt">reporting</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'s')">
-						<note type="sound" source="sound" scheme="#marcgt">sound</note>
+						<note type="sound" source="sound" ana="#marcgt">sound</note>
 					</xsl:if>
 					<xsl:if test="contains($controlField008-30-31,'l')">
-						<note type="speech" source="speech" scheme="#marcgt">speech</note>
+						<note type="speech" source="speech" ana="#marcgt">speech</note>
 					</xsl:if>
 				</xsl:if>
 				<xsl:if test="$typeOf008='VM'">
 					<xsl:variable name="controlField008-33" select="substring($controlField008,34,1)"/>
 					<xsl:choose>
 						<xsl:when test="$controlField008-33='a'">
-							<note type="art-original" source="art original" scheme="#marcgt">art original</note>
+							<note type="art-original" source="art original" ana="#marcgt">art original</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='b'">
-							<note type="kit" source="kit" scheme="#marcgt">kit</note>
+							<note type="kit" source="kit" ana="#marcgt">kit</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='c'">
-							<note type="art-reproduction" source="art reproduction" scheme="#marcgt">art reproduction</note>
+							<note type="art-reproduction" source="art reproduction" ana="#marcgt">art reproduction</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='d'">
-							<note type="diorama" source="diorama" scheme="#marcgt">diorama</note>
+							<note type="diorama" source="diorama" ana="#marcgt">diorama</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='f'">
-							<note type="filmstrip" source="filmstrip" scheme="#marcgt">filmstrip</note>
+							<note type="filmstrip" source="filmstrip" ana="#marcgt">filmstrip</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='g'">
-							<note type="legal-article" source="legal article" scheme="#marcgt">legal article</note>
+							<note type="legal-article" source="legal article" ana="#marcgt">legal article</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='i'">
-							<note type="picture" source="picture" scheme="#marcgt">picture</note>
+							<note type="picture" source="picture" ana="#marcgt">picture</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='k'">
-							<note type="graphic" source="graphic" scheme="#marcgt">graphic</note>
+							<note type="graphic" source="graphic" ana="#marcgt">graphic</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='l'">
-							<note type="technical-drawing" source="technical drawing" scheme="#marcgt">technical drawing</note>
+							<note type="technical-drawing" source="technical drawing" ana="#marcgt">technical drawing</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='m'">
-							<note type="motion-picture" source="motion picture" scheme="#marcgt">motion picture</note>
+							<note type="motion-picture" source="motion picture" ana="#marcgt">motion picture</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='n'">
-							<note type="chart" source="chart" scheme="#marcgt">chart</note>
+							<note type="chart" source="chart" ana="#marcgt">chart</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='o'">
-							<note type="flash-card" source="flash card" scheme="#marcgt">flash card</note>
+							<note type="flash-card" source="flash card" ana="#marcgt">flash card</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='p'">
-							<note type="microscope-slide" source="microscope slide" scheme="#marcgt">microscope slide</note>
+							<note type="microscope-slide" source="microscope slide" ana="#marcgt">microscope slide</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='q' or marc:controlfield[@tag=007][substring(text(),1,1)='a'][substring(text(),2,1)='q']">
-							<note type="model" source="model" scheme="#marcgt">model</note>
+							<note type="model" source="model" ana="#marcgt">model</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='r'">
-							<note type="realia" source="realia" scheme="#marcgt">realia</note>
+							<note type="realia" source="realia" ana="#marcgt">realia</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='s'">
-							<note type="slide" source="slide" scheme="#marcgt">slide</note>
+							<note type="slide" source="slide" ana="#marcgt">slide</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='t'">
-							<note type="transparency" source="transparency" scheme="#marcgt">transparency</note>
+							<note type="transparency" source="transparency" ana="#marcgt">transparency</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='v'">
-							<note type="videorecording" source="videorecording" scheme="#marcgt">videorecording</note>
+							<note type="videorecording" source="videorecording" ana="#marcgt">videorecording</note>
 						</xsl:when>
 						<xsl:when test="$controlField008-33='w'">
-							<note type="toy" source="toy" scheme="#marcgt">toy</note>
+							<note type="toy" source="toy" ana="#marcgt">toy</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -1158,40 +1159,40 @@
 					<xsl:variable name="controlField008-28" select="substring($controlField008,29,1)"/>
 					<xsl:choose>
 						<xsl:when test="contains($controlField008-28,'a')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'c')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'f')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'i')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'l')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'o')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'s')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'u')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'z')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'|')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -1199,40 +1200,40 @@
 					<xsl:variable name="controlField008-28" select="substring($controlField008,29,1)"/>
 					<xsl:choose>
 						<xsl:when test="contains($controlField008-28,'a')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'c')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'f')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'i')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'l')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'o')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'s')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'u')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'z')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'|')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -1240,40 +1241,40 @@
 					<xsl:variable name="controlField008-28" select="substring($controlField008,29,1)"/>
 					<xsl:choose>
 						<xsl:when test="contains($controlField008-28,'a')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'c')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'f')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'i')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'l')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'o')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'s')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'u')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'z')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'|')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -1281,40 +1282,40 @@
 					<xsl:variable name="controlField008-28" select="substring($controlField008,29,1)"/>
 					<xsl:choose>
 						<xsl:when test="contains($controlField008-28,'a')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'c')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'f')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'i')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'l')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'o')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'s')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'u')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'z')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'|')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -1322,40 +1323,40 @@
 					<xsl:variable name="controlField008-28" select="substring($controlField008,29,1)"/>
 					<xsl:choose>
 						<xsl:when test="contains($controlField008-28,'a')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'c')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'f')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'i')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'l')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'m')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'o')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'s')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'u')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'z')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 						<xsl:when test="contains($controlField008-28,'|')">
-							<note type="government-publication" source="government publication" scheme="#marcgt">government publication</note>
+							<note type="government-publication" source="government publication" ana="#marcgt">government publication</note>
 						</xsl:when>
 					</xsl:choose>
 				</xsl:if>
@@ -3319,6 +3320,17 @@
 				</xsl:choose>
 			</xsl:attribute>
 			<xsl:value-of select="translate($titleChop,'(,),[,],/,&#34;','')"/>
+			<xsl:if test="marc:subfield[@code='n']">
+				<xsl:text> </xsl:text>
+				<xsl:call-template name="chopPunctuation">
+					<xsl:with-param name="chopString">
+						<xsl:call-template name="specialSubfieldSelect">
+							<xsl:with-param name="axis">n</xsl:with-param>
+							<xsl:with-param name="anyCodes">n</xsl:with-param>
+						</xsl:call-template>
+					</xsl:with-param>
+				</xsl:call-template>
+			</xsl:if>
 			<xsl:if test="marc:subfield[@code='b']">
 				<xsl:text> : </xsl:text>
 				<xsl:call-template name="chopPunctuation">
@@ -3332,6 +3344,19 @@
 				</xsl:call-template>
 			</xsl:if>
 		</title>
+		<xsl:if test="marc:subfield[@code='c']">
+			<subtitle>
+				<xsl:call-template name="chopPunctuation">
+					<xsl:with-param name="chopString">
+						<xsl:call-template name="specialSubfieldSelect">
+							<xsl:with-param name="axis">c</xsl:with-param>
+							<xsl:with-param name="anyCodes">c</xsl:with-param>
+							<xsl:with-param name="afterCodes">afgks</xsl:with-param>
+						</xsl:call-template>
+					</xsl:with-param>
+				</xsl:call-template>
+			</subtitle>
+		</xsl:if>
 	</xsl:template>
 	<xsl:template name="createTitleMonogrInfoFrom245">
 		<xsl:variable name="title">
@@ -3666,7 +3691,7 @@
 	<!-- 1.100 245c 20140804 -->
 	<xsl:template name="createNoteFrom245c">
 		<xsl:if test="marc:subfield[@code='c']">
-				<note type="statement of responsibility">
+				<note type="statement-of-responsibility">
 					<xsl:call-template name="scriptCode"/>
 					<xsl:call-template name="subfieldSelect">
 						<xsl:with-param name="codes">c</xsl:with-param>

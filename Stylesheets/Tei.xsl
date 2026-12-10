@@ -32,6 +32,12 @@
                     <xsl:copy-of select="tei:text"/>
                 </TEI>
             </xsl:when>
+            <xsl:when test="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:publisher='Text Creation Partnership,'">
+                <TEI xmlns="http://www.tei-c.org/ns/1.0">
+                    <xsl:apply-templates select="tei:teiHeader" mode="TCP"/>
+                    <xsl:copy-of select="tei:text"/>
+                </TEI>
+            </xsl:when>
             <xsl:when test="//tei:distributor='OpenEdition' or  //tei:funder='Librairie Droz'">
                 <TEI xsi:noNamespaceSchemaLocation="https://xml-schema.delivery.istex.fr/formats/tei-istex.xsd" xmlns:ns1="https://xml-schema.delivery.istex.fr/formats/ns1.xsd">
                     <xsl:apply-templates select="tei:teiHeader"/>
@@ -114,6 +120,86 @@
         </xsl:if>
     </xsl:template>
     <!-- fin des traitements OA Science-Miner -->
+    
+    <!-- traitements des données venant de TCP (Text Creation Partnership)
+    pour le bouquet EEBO-->
+    <xsl:template match="tei:teiHeader" mode="TCP">
+        <teiHeader>
+            <fileDesc>
+                <xsl:apply-templates select="tei:fileDesc" mode="TCP"/>
+            </fileDesc>
+            <xsl:copy-of select="tei:profileDesc"/>
+            <xsl:copy-of select="tei:revisionDesc"/>
+        </teiHeader>
+    </xsl:template>
+    <xsl:template match="tei:fileDesc" mode="TCP">
+        <xsl:copy-of select="tei:titleStmt"/>
+        <publicationStmt>
+            <xsl:apply-templates select="tei:publicationStmt" mode="TCP"/>
+        </publicationStmt>
+        <notesStmt>
+            <note type="content-type"
+                source="other"
+                select="https://content-type.data.istex.fr/ark:/67375/XTP-7474895G-0">other</note>
+            <note type="publication-type"
+                select="https://publication-type.data.istex.fr/ark:/67375/JMC-NTSGR1R0-Z">database</note>
+            <xsl:copy-of select="tei:notesStmt/*"/>
+        </notesStmt>
+        <sourceDesc>
+            <xsl:apply-templates select="tei:sourceDesc" mode="TCP"/>
+        </sourceDesc>
+    </xsl:template>
+    <xsl:template match="tei:publicationStmt" mode="TCP">
+        <authority>ISTEX</authority>
+        <xsl:copy-of select="tei:publisher"/>
+        <xsl:copy-of select="tei:pubPlace"/>
+        <xsl:copy-of select="tei:availability"/>
+        <date type="published" when="{//tei:TEI/tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/tei:date/text()}">
+            <xsl:copy-of select="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/tei:date/text()"/>
+        </date>
+    </xsl:template>
+    <xsl:template match="tei:sourceDesc" mode="TCP">
+        <biblStruct type="article">
+            <xsl:apply-templates select="tei:biblFull" mode="TCP"/>
+        </biblStruct>
+        <!-- ajout de biblFull -->
+        <xsl:copy-of select="tei:biblFull"/>
+    </xsl:template>
+    <xsl:template match="tei:biblFull" mode="TCP">
+        <analytic>
+            <xsl:copy-of select="tei:titleStmt/*"/>
+            <!-- ajout identifiants ISTEX et ARK -->
+            <xsl:if test="string-length($idistex) &gt; 0 ">
+                <idno type="istex">
+                    <xsl:value-of select="$idistex"/>
+                </idno>
+            </xsl:if>
+            <xsl:if test="string-length($arkistex) &gt; 0 ">
+                <idno type="ark">
+                    <xsl:value-of select="$arkistex"/>
+                </idno>
+            </xsl:if>
+            <xsl:copy-of select="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:idno"/>
+        </analytic>
+        <monogr>
+            <title level="m" type="main">
+                <xsl:value-of select="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title"/>
+            </title>
+            <xsl:copy-of select="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:author"/>
+            <imprint>
+                <xsl:copy-of select="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:biblFull/tei:publicationStmt/tei:publisher[1]"/>
+                <xsl:copy-of select="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:biblFull/tei:publicationStmt/tei:pubPlace[1]"/>
+                <date type="published" when="{//tei:TEI/tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/tei:date[1]/text()}">
+                    <xsl:copy-of select="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/tei:date[1]/text()"/>
+                </date>
+                <biblScope unit="edition">
+                    <xsl:copy-of select="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:biblFull/tei:extent[1]/text()"/>
+                </biblScope>
+            </imprint>
+        </monogr>
+    </xsl:template>
+    <!-- fin des traitements TCP -->
+    
     <xsl:template match="tei:teiHeader">
         <teiHeader>
             <fileDesc>
