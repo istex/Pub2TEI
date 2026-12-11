@@ -32,6 +32,7 @@
                     <xsl:copy-of select="tei:text"/>
                 </TEI>
             </xsl:when>
+            <!-- reformatage des données TCP P5 (EEBO)-->
             <xsl:when test="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:publisher='Text Creation Partnership,'">
                 <TEI xmlns="http://www.tei-c.org/ns/1.0">
                     <xsl:apply-templates select="tei:teiHeader" mode="TCP"/>
@@ -56,8 +57,9 @@
     <xsl:template match="tei:teiHeader" mode="scienceMiner">
         <teiHeader>
             <fileDesc>
-                <xsl:apply-templates select="tei:fileDesc" mode="scienceMiner"/>
+                <xsl:apply-templates select="tei:encodingDesc" mode="scienceMiner"/>
             </fileDesc>
+            <xsl:copy-of select="tei:seriesStmt"/>
             <xsl:copy-of select="tei:profileDesc"/>
             <xsl:copy-of select="tei:revisionDesc"/>
         </teiHeader>
@@ -134,9 +136,11 @@
     </xsl:template>
     <xsl:template match="tei:fileDesc" mode="TCP">
         <xsl:copy-of select="tei:titleStmt"/>
+        <xsl:copy-of select="tei:editionStmt"/>
         <publicationStmt>
             <xsl:apply-templates select="tei:publicationStmt" mode="TCP"/>
         </publicationStmt>
+        <xsl:copy-of select="tei:seriesStmt"/>
         <notesStmt>
             <note type="content-type"
                 source="other"

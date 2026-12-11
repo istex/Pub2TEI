@@ -11,8 +11,8 @@
     <!-- ajout déclaration schema ODD-ISTEX -->
     
     <xsl:output encoding="UTF-8" method="xml" indent="yes"/>
-    <xsl:param name="xslversion">3.8.5</xsl:param>
-    <xsl:param name="releasedate">2026-11-27</xsl:param>
+    <xsl:param name="xslversion">3.8.6</xsl:param>
+    <xsl:param name="releasedate">2026-12-11</xsl:param>
     <xsl:param name="datecreation"/>
     <xsl:param name="idistex"/>
     <xsl:param name="arkistex"/>
@@ -147,6 +147,10 @@
                 )
                 and /article/article-metadata/article-data/article-type[@sort='regular']">
                 <xsl:message>Converting an IOP regular article</xsl:message>
+            </xsl:when>
+            <!-- TCP P5 EEBO-->
+            <xsl:when test="//tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:publisher='Text Creation Partnership,'">
+                <xsl:message>Converting an TCP P5 </xsl:message>
             </xsl:when>
 		<!-- SG json -->
             <xsl:when test="doc">

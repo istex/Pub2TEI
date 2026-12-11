@@ -373,9 +373,7 @@
 			<xsl:choose>
 				<!-- extraction du corps du texte dans les données TCP -->
 				<xsl:when test="$TCP//tei:TEI/tei:text">
-					<text>
-						<xsl:copy-of select="$TCP//tei:TEI/tei:text/*"/>
-					</text>
+					<xsl:copy-of select="$TCP//tei:TEI/tei:text/*"/>
 				</xsl:when>
 				<xsl:otherwise>
 					<text>
@@ -2374,11 +2372,13 @@
 			</xsl:call-template>
 		</xsl:variable>
 		<xsl:choose>
-			<xsl:when test="marc:subfield[@code='d']">
-				<surname>
-					<xsl:value-of select="concat(marc:subfield[1][@code='c'],' ',marc:subfield[1][@code='a']) "/>
-				</surname>
+			<xsl:when test="marc:subfield[@code='c']">
+				<roleName type="nobility">
+					<xsl:value-of select="marc:subfield[@code='c']"/>
+				</roleName>
 			</xsl:when>
+		</xsl:choose>
+		<xsl:choose>
 			<xsl:when test="contains($splitName,',')">
 				<forename type="first">
 					<xsl:value-of select="substring-after($splitName,', ')"/>
@@ -2386,6 +2386,11 @@
 				<surname>
 					<xsl:value-of select="substring-before($splitName,',')"/>
 				</surname>
+			</xsl:when>
+			<xsl:when test="marc:subfield[@code='d']">
+				<date>
+					<xsl:value-of select="marc:subfield[@code='d'] "/>
+				</date>
 			</xsl:when>
 			<xsl:otherwise>
 				<xsl:if test="marc:subfield[@code='b']">
