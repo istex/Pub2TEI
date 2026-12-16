@@ -128,6 +128,11 @@
 					<xsl:when test="//marc:controlfield[@tag=001]='ocm22441450e'"></xsl:when>
 					<xsl:when test="//marc:controlfield[@tag=001]='ocm22605292e'"></xsl:when>
 					<xsl:when test="//marc:controlfield[@tag=001]='ocm24146175e'"></xsl:when>
+					<xsl:when test="//marc:controlfield[@tag=001]='ocm15342099e '">en</xsl:when>
+					<xsl:when test="//marc:controlfield[@tag=001]='ocm17870145e '">en</xsl:when>
+					<xsl:when test="//marc:controlfield[@tag=001]='ocm15997835e '">en</xsl:when>
+					<xsl:when test="//marc:controlfield[@tag=001]='ocm15632896e '">en</xsl:when>
+					<xsl:when test="//marc:controlfield[@tag=001]='ocm16185054e '">en</xsl:when>
 					<xsl:when test="//marc:controlfield[@tag=001]='ocm99891770e'">en</xsl:when>
 					<xsl:when test="$controlField008-35-37='g d'">en</xsl:when>
 					<xsl:when test="$controlField008-35-37='d'">en</xsl:when>
@@ -410,38 +415,518 @@
 		</xsl:variable>
 		<xsl:variable name="date">
 			<xsl:choose>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm27647912e '">
-					<xsl:text>1680</xsl:text>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn123914578e '
+					or //marc:controlfield[@tag=001]='ocn123914580e '
+					or //marc:controlfield[@tag=001]='ocn123914582e '
+					or //marc:controlfield[@tag=001]='ocn123914561e '
+					or //marc:controlfield[@tag=001]='ocn123914575e '
+					or //marc:controlfield[@tag=001]='ocn123914574e '
+					">
+					<xsl:text>1400</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm27903504e '">
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn123914571e '
+					or //marc:controlfield[@tag=001]='ocn123914583e '
+					or //marc:controlfield[@tag=001]='ocn123914567e '
+					or //marc:controlfield[@tag=001]='ocn123914581e '
+					">
+					<xsl:text>1450</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm33142576e '">
+					<xsl:text>1498</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226857658e '
+					or //marc:controlfield[@tag=001]='ocn226372733e '
+					or //marc:controlfield[@tag=001]='ocn226372714e '
+					or //marc:controlfield[@tag=001]='ocn226857221e '
+					or //marc:controlfield[@tag=001]='ocn226372833e '
+					or //marc:controlfield[@tag=001]='ocn226865004e '
+					or //marc:controlfield[@tag=001]='ocn226372834e '
+					or //marc:controlfield[@tag=001]='ocn226372830e '
+					or //marc:controlfield[@tag=001]='ocn226372715e '
+					or //marc:controlfield[@tag=001]='ocn226855603e '
+					or //marc:controlfield[@tag=001]='ocn226857711e '
+					or //marc:controlfield[@tag=001]='ocn226857704e '
+					">
+					<xsl:text>1500</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99848585e'">
+					<xsl:text>1509</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm39960830e '">
+					<xsl:text>1515</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99846892e'">
+					<xsl:text>1517</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99841821e'">
+					<xsl:text>1526</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm33143142e '
+					or //marc:controlfield[@tag=001]='ocm33142559e '">
+					<xsl:text>1527</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226317732e '
+					or //marc:controlfield[@tag=001]='ocn226317733e '
+					or //marc:controlfield[@tag=001]='ocm54532347e '
+					">
+					<xsl:text>1530</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm68222602e '
+					or //marc:controlfield[@tag=001]='ocm68222745e '
+					">
+					<xsl:text>1540</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99898623e'">
+					<xsl:text>1545</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm33143182e '
+					or //marc:controlfield[@tag=001]='ocm33143167e '
+					or //marc:controlfield[@tag=001]='ocm33151051e '
+					">
+					<xsl:text>1549</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn180866556e '">
+					<xsl:text>1550</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm99892555e '
+					or //marc:controlfield[@tag=001]='ocm52633231e '
+					or //marc:controlfield[@tag=001]='ocm52633236e '
+					">
+					<xsl:text>1552</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99837433e'">
+					<xsl:text>1554</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99845170e'">
+					<xsl:text>1565</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99898762e'">
+					<xsl:text>1567</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm23525655e '">
+					<xsl:text>1585</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226317791e '">
+					<xsl:text>1595</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99862529e'">
+					<xsl:text>1598</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm33151071e '">
+					<xsl:text>1599</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn180866749e '
+					or //marc:controlfield[@tag=001]='ocn226857065e '
+					or //marc:controlfield[@tag=001]='ocm47683589e '
+					or //marc:controlfield[@tag=001]='ocm99888101e '
+					or //marc:controlfield[@tag=001]='ocm47012534e '
+					or //marc:controlfield[@tag=001]='ocm15554829e '
+					or //marc:controlfield[@tag=001]='ocn226854900e '
+					or //marc:controlfield[@tag=001]='ocn226856730e '
+					or //marc:controlfield[@tag=001]='ocm18420126e '
+					or //marc:controlfield[@tag=001]='ocn226318062e '
+					or //marc:controlfield[@tag=001]='ocn226856521e '
+					or //marc:controlfield[@tag=001]='ocn226855190e '
+					or //marc:controlfield[@tag=001]='ocm53981616e '
+					or //marc:controlfield[@tag=001]='ocn226857170e '
+					or //marc:controlfield[@tag=001]='ocn226855030e '
+					or //marc:controlfield[@tag=001]='ocm12029748e '
+					or //marc:controlfield[@tag=001]='ocm12029766e '
+					or //marc:controlfield[@tag=001]='ocn226854990e '
+					or //marc:controlfield[@tag=001]='ocn226856746e '
+					or //marc:controlfield[@tag=001]='ocn226855041e '
+					or //marc:controlfield[@tag=001]='ocn226855570e '
+					or //marc:controlfield[@tag=001]='ocn226855634e '
+					or //marc:controlfield[@tag=001]='ocm52614525e '
+					or //marc:controlfield[@tag=001]='ocn226857078e '
+					or //marc:controlfield[@tag=001]='ocn226858064e '
+					or //marc:controlfield[@tag=001]='ocn226854863e '
+					or //marc:controlfield[@tag=001]='ocn226857998e '
+					or //marc:controlfield[@tag=001]='ocn226855056e '
+					or //marc:controlfield[@tag=001]='ocm13242169e '
+					or //marc:controlfield[@tag=001]='ocn226856596e '
+					or //marc:controlfield[@tag=001]='ocm13591219e '
+					or //marc:controlfield[@tag=001]='ocm12632988e '
+					">
+					<xsl:text>1600</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm39960731e '">
+					<xsl:text>1614</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm33150124e '">
+					<xsl:text>1618</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226317818e '
+					or //marc:controlfield[@tag=001]='ocm85853021e '
+					">
+					<xsl:text>1620</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99848066e'">
+					<xsl:text>1621</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm33142666e '">
+					<xsl:text>1624</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99898697e'">
+					<xsl:text>1628</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm38159562e '">
+					<xsl:text>1629</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm21509904e '">
+					<xsl:text>1631</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99839769e'
+					or //marc:controlfield[@tag=001]='ocm22170858e '
+					">
+					<xsl:text>1639</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99840239e'
+					or //marc:controlfield[@tag=001]='ocm13523586e '
+					or //marc:controlfield[@tag=001]='ocm12396420e '
+					or //marc:controlfield[@tag=001]='ocm17349418e '
+					or //marc:controlfield[@tag=001]='ocm27903504e '
+					or //marc:controlfield[@tag=001]='ocm18394379e '
+					or //marc:controlfield[@tag=001]='ocm12375540e '
+					or //marc:controlfield[@tag=001]='ocm09340169e '
+					">
 					<xsl:text>1640</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm99882523e '">
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12653002e '
+					or //marc:controlfield[@tag=001]='ocm12884872e '
+					or //marc:controlfield[@tag=001]='99859117e'
+					or //marc:controlfield[@tag=001]='ocm12847838e '
+					or //marc:controlfield[@tag=001]='99859502e'
+					or //marc:controlfield[@tag=001]='ocm09276078e '
+					">
+					<xsl:text>1641</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99869659e'
+					or //marc:controlfield[@tag=001]='ocm99883654e '
+					or //marc:controlfield[@tag=001]='ocm11209546e '
+					or //marc:controlfield[@tag=001]='ocm12224728e '
+					or //marc:controlfield[@tag=001]='99864632e'
+					or //marc:controlfield[@tag=001]='ocm53404193e '
+					or //marc:controlfield[@tag=001]='ocm53404190e '
+					or //marc:controlfield[@tag=001]='ocm53403978e '
+					or //marc:controlfield[@tag=001]='ocm27155521e '
+					or //marc:controlfield[@tag=001]='ocm27203907e '
+					or //marc:controlfield[@tag=001]='ocm12265865e '
+					">
+					<xsl:text>1642</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99833797e'">
+					<xsl:text>1643</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm53404162e '">
+					<xsl:text>1647</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99864840e'
+					or //marc:controlfield[@tag=001]='99865071e'
+					">
+					<xsl:text>1648</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99863562e'
+					or //marc:controlfield[@tag=001]='99864965e'
+					or //marc:controlfield[@tag=001]='ocm45097724e '
+					or //marc:controlfield[@tag=001]='ocm53404108e '
+					or //marc:controlfield[@tag=001]='ocm53404109e '
+					or //marc:controlfield[@tag=001]='ocm10763078e '
+					">
+					<xsl:text>1649</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12255517e '
+					or //marc:controlfield[@tag=001]='ocm11359472e '
+					">
+					<xsl:text>1650</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm53404155e '">
+					<xsl:text>1652</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99866261e'
+					or //marc:controlfield[@tag=001]='ocm53403853e '
+					">
+					<xsl:text>1653</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm53403916e '
+					or //marc:controlfield[@tag=001]='ocm53404070e '
+					or //marc:controlfield[@tag=001]='ocm27698320e '
+					">
+					<xsl:text>1654</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99869058e'">
+					<xsl:text>1658</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm99886195e '">
+					<xsl:text>1659</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm53981611e '
+					or //marc:controlfield[@tag=001]='ocm11174407e '
+					or //marc:controlfield[@tag=001]='99872584e'
+					or //marc:controlfield[@tag=001]='ocm99886228e '
+					or //marc:controlfield[@tag=001]='ocm13977751e '
+					or //marc:controlfield[@tag=001]='ocm11467141e '
+					or //marc:controlfield[@tag=001]='ocm12542954e '
+					or //marc:controlfield[@tag=001]='ocm09053941e '
+					or //marc:controlfield[@tag=001]='ocm12274208e '
+					or //marc:controlfield[@tag=001]='ocm12253763e '
+					or //marc:controlfield[@tag=001]='ocm10676644e '
+					or //marc:controlfield[@tag=001]='ocm11780765e '
+					or //marc:controlfield[@tag=001]='ocm11751821e '
+					">
+					<xsl:text>1660</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm11903453e '">
+					<xsl:text>1661</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm11343364e '">
+					<xsl:text>1663</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn227005711e '">
+					<xsl:text>1664</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99857459e'">
+					<xsl:text>1665</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99896216e'">
+					<xsl:text>1666</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226318127e '
+					or //marc:controlfield[@tag=001]='ocm52612443e '
+					">
+					<xsl:text>1667</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm13325740e '">
+					<xsl:text>1669</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm11353893e '
+					or //marc:controlfield[@tag=001]='ocm18530141e '
+					or //marc:controlfield[@tag=001]='ocm15687650e '
+					or //marc:controlfield[@tag=001]='ocm16187141e '
+					or //marc:controlfield[@tag=001]='ocm11942381e '
+					or //marc:controlfield[@tag=001]='ocm11736877e '
+					or //marc:controlfield[@tag=001]='ocm13098937e '
+					or //marc:controlfield[@tag=001]='ocm12318843e '
+					or //marc:controlfield[@tag=001]='ocm27954405e '
+					">
+					<xsl:text>1670</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm10604099e '
+					or //marc:controlfield[@tag=001]='99834537e'
+					">
+					<xsl:text>1671</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12268874e '">
+					<xsl:text>1672</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99834062e'">
+					<xsl:text>1673</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm53981527e '">
+					<xsl:text>1674</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12574989e '
+					or //marc:controlfield[@tag=001]='99826176e'
+					or //marc:controlfield[@tag=001]='ocm11076600e '
+					">
+					<xsl:text>1675</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12638475e '">
+					<xsl:text>1676</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12753521e '">
+					<xsl:text>1678</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99899283e'
+					or //marc:controlfield[@tag=001]='ocm52612430e '
+					or //marc:controlfield[@tag=001]='ocm12572251e '
+					">
+					<xsl:text>1679</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm11893696e '
+					or //marc:controlfield[@tag=001]='ocm18426696e '
+					or //marc:controlfield[@tag=001]='ocm12264569e '
+					or //marc:controlfield[@tag=001]='ocm36272440e '
+					or //marc:controlfield[@tag=001]='ocm12368204e '
+					or //marc:controlfield[@tag=001]='ocm31355347e '
+					or //marc:controlfield[@tag=001]='ocm17163516e '
+					or //marc:controlfield[@tag=001]='ocm11950409e '
+					or //marc:controlfield[@tag=001]='ocm18425881e '
+					or //marc:controlfield[@tag=001]='ocm31355338e '
+					or //marc:controlfield[@tag=001]='ocm27647912e '
+					or //marc:controlfield[@tag=001]='ocm27648311e '
+					">
+					<xsl:text>1680</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm99884127e '">
+					<xsl:text>1681</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12575652e '">
+					<xsl:text>1682</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm09713646e '
+					or //marc:controlfield[@tag=001]='ocm18368173e '
+					or //marc:controlfield[@tag=001]='ocm99889174e '
+					or //marc:controlfield[@tag=001]='ocm52612337e '
+					or //marc:controlfield[@tag=001]='ocm09825856e '
+					">
+					<xsl:text>1683</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm07763164e '">
+					<xsl:text>1684</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm52529441e '">
+					<xsl:text>1685</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm16317643e '">
+					<xsl:text>1686</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm16264372e '">
+					<xsl:text>1687</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm62369153e '
+					or //marc:controlfield[@tag=001]='ocm26945606e '">
+					<xsl:text>1688</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99832734e'
+					or //marc:controlfield[@tag=001]='ocm12576242e '
+					or //marc:controlfield[@tag=001]='ocm11795147e '
+					or //marc:controlfield[@tag=001]='ocm99886654e '
+					or //marc:controlfield[@tag=001]='ocm99882523e '
+					or //marc:controlfield[@tag=001]='ocm52528942e '">
 					<xsl:text>1689</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm27648311e '">
-					<xsl:text>1680</xsl:text>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm09456525e '
+					or //marc:controlfield[@tag=001]='ocm99888260e '
+					or //marc:controlfield[@tag=001]='ocm47683481e '
+					or //marc:controlfield[@tag=001]='ocm12409670e '
+					or //marc:controlfield[@tag=001]='ocm38875884e '
+					or //marc:controlfield[@tag=001]='ocm11797638e '
+					or //marc:controlfield[@tag=001]='99896302e'
+					or //marc:controlfield[@tag=001]='ocm11791962e '
+					or //marc:controlfield[@tag=001]='ocm17309695e '
+					or //marc:controlfield[@tag=001]='ocm12274683e '
+					or //marc:controlfield[@tag=001]='ocm31360653e '
+					or //marc:controlfield[@tag=001]='ocm52211880e '
+					or //marc:controlfield[@tag=001]='ocm31354890e '
+					or //marc:controlfield[@tag=001]='ocm12880778e '
+					or //marc:controlfield[@tag=001]='ocm19620477e '
+					or //marc:controlfield[@tag=001]='ocm12284995e '
+					or //marc:controlfield[@tag=001]='ocm13065033e '
+					or //marc:controlfield[@tag=001]='ocm08076355e '
+					or //marc:controlfield[@tag=001]='ocm12274837e '
+					or //marc:controlfield[@tag=001]='ocm64550876e '
+					or //marc:controlfield[@tag=001]='ocm99888822e '
+					or //marc:controlfield[@tag=001]='ocm31355392e '
+					or //marc:controlfield[@tag=001]='ocm11862111e '
+					or //marc:controlfield[@tag=001]='ocm11944936e '
+					or //marc:controlfield[@tag=001]='ocm18208506e '
+					or //marc:controlfield[@tag=001]='ocm11490529e '
+					or //marc:controlfield[@tag=001]='ocm36282201e '
+					or //marc:controlfield[@tag=001]='ocm11802262e '
+					or //marc:controlfield[@tag=001]='ocm51541059e '
+					or //marc:controlfield[@tag=001]='ocm31355470e '
+					or //marc:controlfield[@tag=001]='ocm11859174e '
+					">
+					<xsl:text>1690</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm99882525e '
+					or //marc:controlfield[@tag=001]='ocm52528999e '
+					or //marc:controlfield[@tag=001]='ocm15701161e '
+					or //marc:controlfield[@tag=001]='ocm12256207e '
+					or //marc:controlfield[@tag=001]='99833970e'
+					">
+					<xsl:text>1691</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm99887431e '
+					or //marc:controlfield[@tag=001]='ocm52528981e '
+					or //marc:controlfield[@tag=001]='ocm18844942e '
+					">
+					<xsl:text>1692</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm53981569e '
+					or //marc:controlfield[@tag=001]='ocm51784402e '
+					">
+					<xsl:text>1693</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99833863e'">
+					<xsl:text>1694</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm08833922e '
+					or //marc:controlfield[@tag=001]='ocm52211822e '
+					or //marc:controlfield[@tag=001]='ocm52529091e '
+					or //marc:controlfield[@tag=001]='ocm99893865e '
+					or //marc:controlfield[@tag=001]='ocm99886762e '
+					or //marc:controlfield[@tag=001]='ocm53299315e '
+					or //marc:controlfield[@tag=001]='ocm12560770e '
+					">
+					<xsl:text>1695</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm31355344e '">
+					<xsl:text>1696</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='99897621e'
+					or //marc:controlfield[@tag=001]='ocm18493613e '
+					">
+					<xsl:text>1697</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm12754040e '
+					or //marc:controlfield[@tag=001]='ocm23748238e '
+					">
+					<xsl:text>1698</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm52529280e '">
+					<xsl:text>1699</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226857513e '
+					or //marc:controlfield[@tag=001]='ocn226857500e '
+					or //marc:controlfield[@tag=001]='ocn226857537e '
+					or //marc:controlfield[@tag=001]='ocn226856468e '
+					or //marc:controlfield[@tag=001]='ocn226857524e '
+					or //marc:controlfield[@tag=001]='ocm99894835e '
+					or //marc:controlfield[@tag=001]='ocn226855359e '
+					or //marc:controlfield[@tag=001]='ocn226857403e '
+					or //marc:controlfield[@tag=001]='ocn226856639e '
+					or //marc:controlfield[@tag=001]='ocn226857506e '
+					or //marc:controlfield[@tag=001]='ocn226855235e '
+					or //marc:controlfield[@tag=001]='ocm99888790e '
+					or //marc:controlfield[@tag=001]='ocn226855321e '
+					or //marc:controlfield[@tag=001]='ocn226857457e '
+					or //marc:controlfield[@tag=001]='ocm99882491e '
+					or //marc:controlfield[@tag=001]='ocn226857557e '
+					or //marc:controlfield[@tag=001]='ocn250591611e '
+					or //marc:controlfield[@tag=001]='ocm17544603e '
+					or //marc:controlfield[@tag=001]='ocm12730378e '
+					">
+					<xsl:text>1700</xsl:text>
+				</xsl:when>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocm99893386e '
+					or //marc:controlfield[@tag=001]='ocn226318318e '
+					or //marc:controlfield[@tag=001]='ocn226856830e '
+					">
+					<xsl:text>1704</xsl:text>
 				</xsl:when>
 				<xsl:when test="//marc:controlfield[@tag=001]='ocm99882531e '">
 					<xsl:text>1737</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm27698320e '">
-					<xsl:text>1654</xsl:text>
-				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocn226317594e '">
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn250592320e '
+					or //marc:controlfield[@tag=001]='ocn256023430e '
+					or //marc:controlfield[@tag=001]='ocn226317594e '
+					">
 					<xsl:text>1800</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm99882525e '">
-					<xsl:text>1691</xsl:text>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn226319601e '">
+					<xsl:text>1814</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm27954405e '">
-					<xsl:text>1670</xsl:text>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn123914475e '">
+					<xsl:text>1841</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm99888822e '">
-					<xsl:text>1690</xsl:text>
+				<xsl:when test="//marc:controlfield[@tag=001]='ocn123914563e '">
+					<xsl:text>1891</xsl:text>
 				</xsl:when>
-				<xsl:when test="//marc:controlfield[@tag=001]='ocm27954405e '">
-					<xsl:text>1676</xsl:text>
+				<!-- quand les dates sont renseignées dans la zone 130 -->
+				<xsl:when test="//marc:datafield[@tag=130]/marc:subfield[@code='f'][1]">
+					<xsl:value-of select="translate(//marc:datafield[@tag=130]/marc:subfield[@code='f'][1],'.','')"/>
 				</xsl:when>
 				<!-- date eeb2-->
 				<xsl:when test="$zone826='2126543607' or $zone826='2126543503' or $zone826='2126543599' or $zone826='2126543775' or $zone826='2126543336' or $zone826='2126543293' or $zone826='2126543593' or $zone826='2126543656' or $zone826='2126543621' or $zone826='2126543502' or $zone826='2126543657' or $zone826='2126543723' or $zone826='2126543566' or $zone826='2126543592' or $zone826='2090363417' or $zone826='2126543493' or $zone826='2126543652' or $zone826='2126543542' or $zone826='2126543553' or $zone826='2126543488' or $zone826='2126543510' or $zone826='2126543565' or $zone826='2126543484' or $zone826='2126543726' or $zone826='2126543533' or $zone826='2126543637' or $zone826='2126543714' or $zone826='2090358698' or $zone826='2126543660' or $zone826='2126543568' or $zone826='2126543668' or $zone826='2126543481' or $zone826='2090342402' or $zone826='2090361660' or $zone826='2090362932' or $zone826='2090364680'">1455</xsl:when>
@@ -629,7 +1114,8 @@
 												</xsl:call-template>
 											</xsl:when>
 											<xsl:otherwise>
-												<xsl:value-of select="translate(.,'.?abcdefghijklmnopqrstuvwxyz]','')"/>
+												<!-- la lettre l remplace des 1 -->
+												<xsl:value-of select="translate(.,'l.?abcdefghijkmnopqrstuvwxyz]','1')"/>
 											</xsl:otherwise>
 										</xsl:choose>
 										<xsl:if test="$leader6='d' or $leader6='f' or $leader6='p' or $leader6='t'">
@@ -858,10 +1344,7 @@
 					<licence><p>©<xsl:value-of select="$copyright"/> ProQuest, all rights reserved.</p></licence>
 				</availability>
 				<date type="published" when="{$date}">
-					<xsl:attribute name="when">
-						<xsl:value-of select="normalize-space(translate($date,'MDXCIVLabcdefghijklmnopqrstuvwxyz []',''))"/>
-					</xsl:attribute>
-					<xsl:value-of select="normalize-space(translate($date,'MDXCIVLabcdefghijklmnopqrstuvwxyz []',''))"/>
+					<xsl:value-of select="$date"/>
 				</date>
 			</publicationStmt>
 			<!-- notesStmt -->
@@ -2039,11 +2522,11 @@
 								</pubPlace>
 							</xsl:for-each>
 							<!-- date -->
-							<date type="published" when="{$date}">
+							<date type="published">
 								<xsl:attribute name="when">
-									<xsl:value-of select="normalize-space(translate($date,'MDXCIVLabcdefghijklmnopqrstuvwxyz []',''))"/>
+									<xsl:value-of select="$date"/>
 								</xsl:attribute>
-								<xsl:value-of select="normalize-space(translate($date,'MDXCIVLabcdefghijklmnopqrstuvwxyz []',''))"/>
+								<xsl:value-of select="$date"/>
 							</date>
 							<xsl:for-each select="marc:datafield[@tag=300]">
 								<biblScope unit="edition">
@@ -2146,7 +2629,7 @@
 			<xsl:if test="($controlField008-6='e' or $controlField008-6='p' or $controlField008-6='r' or $controlField008-6='s' or $controlField008-6='t') and not($leader6='d' or $leader6='f' or $leader6='p' or $leader6='t')">
 				<creation>
 					<date>
-						<xsl:value-of select="normalize-space(translate($date,'MDXCIVLabcdefghijklmnopqrstuvwxyz []',''))"/>
+						<xsl:value-of select="normalize-space(translate($date,'MDXCIVLabcdefghijkmnopqrstuvwxyz []',''))"/>
 					</date>
 				</creation>
 			</xsl:if>
@@ -2252,6 +2735,8 @@
 							<xsl:when test="$codeLangMarc='e d'">en</xsl:when>
 							<xsl:when test="$codeLangMarc='0 0'">en</xsl:when>
 							<xsl:when test="$codeLangMarc='s  '">en</xsl:when>
+							<!-- quand les langues contiennent des anomalies, souvent du latin -->
+							<xsl:when test="contains($codeLangMarc,' ')">la</xsl:when>
 							<xsl:otherwise>
 								<xsl:value-of select="$codeLangMarc"/>
 							</xsl:otherwise>
